@@ -38,7 +38,7 @@ CVSS describes the technical worst case of a vulnerability in a generic IT syste
 | 4 | Orthanc itself is **not in the SBOM** (built from source, no package metadata) | Image-based SBOMs can miss the medical application entirely, a known weakness of the method |
 | 5 | Top threats are design/configuration issues: unauthenticated DICOM store from any host, credentials without TLS, no role model | Invisible to scanners; the image is not *secure by default* in the sense of MDCG 2019-16 |
 | 6 | 8 scanner-*Low* findings rank P1 because they sit in JPEG decoders | Partly a model limitation (impact per component, not per CVE); flagged for manual triage, not hidden |
-| 7 | Manual triage with binary evidence: of 17 P1/P2 items, **14 not affected, 1 affected, 1 under investigation** | Most flagged packages are installed but never loaded |
+| 7 | Manual triage with binary evidence: of 17 P1/P2 items, **15 not affected, 1 affected, 1 under investigation** | Most flagged packages are installed but never loaded |
 | 8 | The web server and JPEG 2000 decoder Orthanc actually uses are **bundled copies not in the SBOM** | The real residual risk is invisible to SBOM-based scanning |
 
 ## How the prioritization works

@@ -38,7 +38,7 @@ Key observations:
 | CVE-2026-111482 | libcurl | P2 | not_affected | Affects SSH transfers (libssh2); Orthanc uses HTTP(S) only |
 | CVE-2026-84785 | OpenSSL | P2 | not_affected | Requires a QUIC server; Orthanc does not use QUIC |
 
-**Summary of 17 triaged statements:** 14 not affected, 1 affected, 1 under investigation, plus 1 new open item (below).
+**Summary of 17 triaged statements:** 15 not affected, 1 affected, 1 under investigation, plus 1 new open item (below).
 
 ## New finding: invisible bundled components
 
