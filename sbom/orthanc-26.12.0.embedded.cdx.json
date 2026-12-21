@@ -1,0 +1,136 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:4cd9f671-336d-5fc4-9bb7-bcff5433b6eb",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-21T15:40:00Z",
+    "component": {
+      "type": "container",
+      "name": "docker.io/orthancteam/orthanc",
+      "version": "26.12.0"
+    },
+    "properties": [
+      {
+        "name": "meddevice-seccheck:note",
+        "value": "Manual supplement: components compiled into Orthanc binaries and not visible to package-based SBOM tools. Identified with scripts/find_embedded_components.sh."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/civetweb@1.16",
+      "name": "civetweb",
+      "version": "1.16",
+      "purl": "pkg:generic/civetweb@1.16",
+      "cpe": "cpe:2.3:a:civetweb_project:civetweb:1.16:*:*:*:*:*:*:*",
+      "description": "Embedded HTTP server (REST API, web UI), compiled without HTTP/2",
+      "properties": [
+        {
+          "name": "meddevice-seccheck:location",
+          "value": "/usr/local/bin/Orthanc"
+        },
+        {
+          "name": "meddevice-seccheck:evidence",
+          "value": "build path /build/civetweb-1.16/src/civetweb.c; patch civetweb-1.16.patch"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/openssl@3.5.9",
+      "name": "openssl",
+      "version": "3.5.9",
+      "purl": "pkg:generic/openssl@3.5.9",
+      "cpe": "cpe:2.3:a:openssl:openssl:3.5.9:*:*:*:*:*:*:*",
+      "description": "Statically linked TLS library (HTTPS, DICOM TLS, outgoing HTTPS)",
+      "properties": [
+        {
+          "name": "meddevice-seccheck:location",
+          "value": "/usr/local/bin/Orthanc"
+        },
+        {
+          "name": "meddevice-seccheck:evidence",
+          "value": "version string 'OpenSSL 3.5.9 29 Sep 2026'; build path /build/openssl-3.5.9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/dcmtk@3.7.1",
+      "name": "dcmtk",
+      "version": "3.7.1",
+      "purl": "pkg:generic/dcmtk@3.7.1",
+      "cpe": "cpe:2.3:a:offis:dcmtk:3.7.1:*:*:*:*:*:*:*",
+      "description": "DICOM toolkit: DICOM network protocol and file parsing",
+      "properties": [
+        {
+          "name": "meddevice-seccheck:location",
+          "value": "/usr/local/bin/Orthanc"
+        },
+        {
+          "name": "meddevice-seccheck:evidence",
+          "value": "build path /build/dcmtk-3.7.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/curl@8.17.0",
+      "name": "curl",
+      "version": "8.17.0",
+      "purl": "pkg:generic/curl@8.17.0",
+      "cpe": "cpe:2.3:a:haxx:libcurl:8.17.0:*:*:*:*:*:*:*",
+      "description": "Statically linked HTTP client (peers, DICOMweb client, transfers)",
+      "properties": [
+        {
+          "name": "meddevice-seccheck:location",
+          "value": "/usr/local/bin/Orthanc"
+        },
+        {
+          "name": "meddevice-seccheck:evidence",
+          "value": "build path /build/curl-8.17.0/; curl_easy_* symbols"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/gdcm@3.2.7",
+      "name": "gdcm",
+      "version": "3.2.7",
+      "purl": "pkg:generic/gdcm@3.2.7",
+      "cpe": "cpe:2.3:a:gdcm_project:grassroots_dicom:3.2.7:*:*:*:*:*:*:*",
+      "description": "DICOM image codecs used by the GDCM plugin (enabled by default)",
+      "properties": [
+        {
+          "name": "meddevice-seccheck:location",
+          "value": "/usr/share/orthanc/plugins-available/libOrthancGdcm.so"
+        },
+        {
+          "name": "meddevice-seccheck:evidence",
+          "value": "version string 3.2.7; include path gdcm-3.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/openjpeg@2.3.0",
+      "name": "openjpeg",
+      "version": "2.3.0",
+      "purl": "pkg:generic/openjpeg@2.3.0",
+      "cpe": "cpe:2.3:a:uclouvain:openjpeg:2.3.0:*:*:*:*:*:*:*",
+      "description": "JPEG 2000 decoder bundled inside GDCM",
+      "properties": [
+        {
+          "name": "meddevice-seccheck:location",
+          "value": "/usr/share/orthanc/plugins-available/libOrthancGdcm.so"
+        },
+        {
+          "name": "meddevice-seccheck:evidence",
+          "value": "version string 2.3.0 adjacent to OpenJPEG error messages; gdcmopenjp2_* symbols"
+        }
+      ]
+    }
+  ]
+}
