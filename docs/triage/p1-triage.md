@@ -49,7 +49,7 @@ The triage shifted the risk rather than removing it. The two most exposed functi
 | CivetWeb | `Orthanc` binary | 1.16 (from build path), patched | Not scanned |
 | OpenJPEG | `libOrthancGdcm.so` (GDCM 3.2) | unknown | Not scanned; CVE-2019-6988 and CVE-2023-39329 (crafted-image DoS) may apply |
 
-This is the same coverage gap described in [`sbom.md`](../sbom.md), now with concrete consequences: an SBOM-based process would report these CVEs as "not affected" for the package and miss that the code is present elsewhere. Closing it requires a manual SBOM supplement for Orthanc's embedded and bundled components (next step).
+This is the same coverage gap described in [`sbom.md`](../sbom.md), now with concrete consequences: an SBOM-based process would report these CVEs as "not affected" for the package and miss that the code is present elsewhere. Follow-up: the embedded components were added to a supplementary SBOM and scanned, see [`../embedded-components.md`](../embedded-components.md). The bundled OpenJPEG turned out to be version 2.3.0 with three reachable decoder vulnerabilities.
 
 ## Lessons
 

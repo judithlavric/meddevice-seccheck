@@ -33,4 +33,4 @@ The Orthanc server and its plugins in this image are built from source and copie
 They therefore **do not appear as packages in the SBOM**. The same applies to libraries bundled under `/opt/orthanc-stl-dependencies/` (for example VTK), which appear only as files.
 
 Consequence: a vulnerability scan based on this SBOM covers the operating-system layer, but not the medical imaging application itself.
-This is a known, general weakness of image-based SBOMs and is addressed in a later step (manual supplement of the Orthanc core and plugin components).
+This is a known, general weakness of image-based SBOMs. It is addressed with a supplementary SBOM of the embedded components: see [`embedded-components.md`](embedded-components.md).

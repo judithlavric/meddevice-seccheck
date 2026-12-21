@@ -1,0 +1,64 @@
+# Grype 0.124.0, DB schema v6.1.11 built 2026-12-21T06:26:26Z, input sbom/orthanc-26.12.0.embedded.cdx.json
+# Run on macOS; summary exported from Grype JSON (full JSON not committed). Description truncated.
+component	version	vulnerability	severity	fix_state	fix_versions	epss_percentile	cvss_max	code_location (analyst classification from the description)
+openjpeg	2.3.0	CVE-2017-17480	Critical	unknown	-	92.8	9.8	jp3d/convert.c (tool)
+openjpeg	2.3.0	CVE-2020-6851	High	unknown	-	93.0	7.5	openjp2/t1.c (decoder)
+openjpeg	2.3.0	CVE-2017-17479	Critical	unknown	-	91.2	9.8	jpwl/convert.c (tool)
+openjpeg	2.3.0	CVE-2018-14423	High	unknown	-	88.7	7.5	lib/openjp3d/pi.c (other library)
+openjpeg	2.3.0	CVE-2018-16376	High	unknown	-	87.2	8.8	lib/openmj2/t2.c (other library)
+openjpeg	2.3.0	CVE-2018-16375	High	unknown	-	83.8	8.8	bin/jpwl/convert.c (tool)
+openjpeg	2.3.0	CVE-2018-20847	High	unknown	-	83.3	8.8	openjp2/pi.c opj_get_encoding_parameters (decoder and encoder)
+openjpeg	2.3.0	CVE-2018-21010	High	fixed	2.3.1	82.6	8.8	bin/common/color.c (tool)
+openjpeg	2.3.0	CVE-2020-27814	High	fixed	2.4.0	82.0	7.8	PNG input handling (tool)
+openjpeg	2.3.0	CVE-2018-7648	Critical	unknown	-	77.7	9.8	mj2/opj_mj2_extract.c (tool)
+openjpeg	2.3.0	CVE-2020-15389	Medium	unknown	-	83.7	6.5	jp2/opj_decompress.c (tool)
+openjpeg	2.3.0	CVE-2021-3575	High	unknown	-	76.4	7.8	color.c sycc420_to_rgb (tool)
+openjpeg	2.3.0	CVE-2018-18088	Medium	unknown	-	83.4	6.5	jp2/convert.c imagetopnm (tool)
+openjpeg	2.3.0	CVE-2018-20845	Medium	unknown	-	83.3	6.5	openmj2/pi.c (other library)
+openjpeg	2.3.0	CVE-2018-20846	Medium	unknown	-	83.3	6.5	openmj2/pi.c (other library)
+openjpeg	2.3.0	CVE-2018-5785	Medium	unknown	-	83.2	6.5	openjp2/j2k.c opj_j2k_setup_encoder (encoder)
+openjpeg	2.3.0	CVE-2020-27844	High	fixed	2.4.0	73.9	8.3	openjp2/t2.c (encoder)
+openjpeg	2.3.0	CVE-2020-27843	Medium	fixed	2.4.0	78.5	7.1	conversion/encoding (encoder)
+openjpeg	2.3.0	CVE-2019-6988	Medium	unknown	-	78.8	6.5	openjp2/opj_malloc.c via opj_tcd_init_tile (decoder)
+openjpeg	2.3.0	CVE-2018-5727	Medium	unknown	-	78.5	6.5	openjp2/t1.c opj_t1_encode_cblks (encoder)
+openjpeg	2.3.0	CVE-2018-6616	Medium	unknown	-	77.6	5.5	openjp2/t1.c opj_t1_encode_cblks (encoder)
+openjpeg	2.3.0	CVE-2020-27823	High	fixed	2.4.0	66.4	7.8	encoder
+openjpeg	2.3.0	CVE-2020-27824	Medium	fixed	2.4.0	76.4	5.5	openjp2/dwt.c encoder
+openjpeg	2.3.0	CVE-2020-27842	Medium	fixed	2.4.0	75.0	5.5	t2 encoder
+openjpeg	2.3.0	CVE-2020-27845	Medium	fixed	2.4.0	75.0	5.5	openjp2/pi.c conversion/encoding (encoder)
+openjpeg	2.3.0	CVE-2020-27841	Medium	fixed	2.4.0	74.9	5.5	openjp2/pi.c encoder
+civetweb	1.16	CVE-2025-55763	High	unknown	-	75.6	7.5	URI handling, redirect path
+civetweb	1.16	CVE-2026-135690	Medium	unknown	-	70.2	6.3	HTTP/2 (hpack)
+civetweb	1.16	CVE-2026-5789	High	unknown	-	5.3	8.5	Windows service path
+dcmtk	3.7.1	CVE-2026-133168	High	unknown	-	19.3	8.5	djcodece.cc togglePlanarConfiguration (JPEG encoder)
+dcmtk	3.7.1	CVE-2026-133167	Medium	unknown	-	5.6	6.8	DJCodecEncoder::encodeTrueLossless (JPEG encoder)
+curl	8.17.0	CVE-2026-11856	Critical	fixed	8.21.0	54.4	9.8	Digest auth across origins
+curl	8.17.0	CVE-2026-8925	Critical	fixed	8.21.0	53.9	9.8	SASL (GSASL)
+curl	8.17.0	CVE-2026-8924	Critical	fixed	8.21.0	53.3	9.1	cookie parsing
+curl	8.17.0	CVE-2026-10536	Critical	fixed	8.21.0	50.2	9.8	HTTP/2 stream dependencies
+curl	8.17.0	CVE-2026-9079	Critical	fixed	8.21.0	49.5	9.8	proxy credentials not cleared
+curl	8.17.0	CVE-2026-11586	High	fixed	8.21.0	50.8	7.5	WebSocket PING memory
+curl	8.17.0	CVE-2026-8927	Critical	fixed	8.21.0	44.4	9.1	env proxy auth state
+curl	8.17.0	CVE-2026-8926	Critical	fixed	8.21.0	40.1	9.1	.netrc credentials
+curl	8.17.0	CVE-2026-11564	Critical	fixed	8.21.0	38.8	9.1	connection reuse across CA trust settings
+curl	8.17.0	CVE-2026-12064	High	fixed	8.21.0	37.5	7.5	curl tool --proto-default (tool)
+curl	8.17.0	CVE-2026-8932	High	fixed	8.21.0	35.7	7.5	connection reuse across mTLS settings
+curl	8.17.0	CVE-2026-9547	High	fixed	8.21.0	31.7	7.4	SCP/SFTP host key callback
+curl	8.17.0	CVE-2026-8286	High	fixed	8.21.0	22.4	8.1	STARTTLS connection reuse
+curl	8.17.0	CVE-2026-9545	High	fixed	8.21.0	23.8	7.5	HTTP/3 impostor
+curl	8.17.0	CVE-2026-9080	High	fixed	8.21.0	23.4	7.3	curl_easy_pause in socket callback
+curl	8.17.0	CVE-2026-8458	Medium	fixed	8.21.0	32.8	6.5	Negotiate auth connection reuse
+openssl	3.5.9	CVE-2026-84785	Medium	fixed	3.5.10	55.6	6.5	QUIC
+openssl	3.5.9	CVE-2026-124709	High	fixed	3.5.10	45.6	7.5	QUIC
+openssl	3.5.9	CVE-2026-107494	High	fixed	3.5.10	44.3	7.5	QUIC
+openssl	3.5.9	CVE-2026-95692	High	fixed	3.5.10	40.6	7.5	AES-GCM-SIV API
+openssl	3.5.9	CVE-2026-107496	High	fixed	3.5.10	37.5	7.5	CMS_encrypt
+openssl	3.5.9	CVE-2026-88823	High	fixed	3.5.10	29.1	7.5	AES-GCM-SIV AAD
+openssl	3.5.9	CVE-2026-121482	High	fixed	3.5.10	26.5	7.5	CMS/PKCS7 verify with CRL
+openssl	3.5.9	CVE-2026-84786	High	fixed	3.5.10	26.5	7.5	DANE TLS client
+openssl	3.5.9	CVE-2026-120666	Medium	fixed	3.5.10	37.2	6.5	AES-SIV AAD
+openssl	3.5.9	CVE-2026-95691	High	fixed	3.5.10	22.7	8.1	QUIC
+openssl	3.5.9	CVE-2026-88822	Medium	fixed	3.5.10	24.7	6.5	QUIC
+openssl	3.5.9	CVE-2026-95690	Medium	fixed	3.5.10	20.6	5.3	DTLS
+openssl	3.5.9	CVE-2026-35190	Medium	fixed	3.5.10	17.6	5.3	Suite B server flag
+openssl	3.5.9	CVE-2026-107493	High	fixed	3.5.10	4.2	7.7	PEM_X509_INFO_read_bio_ex error path

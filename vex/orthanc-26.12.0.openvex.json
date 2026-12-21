@@ -3,8 +3,8 @@
   "@id": "https://github.com/judithlavric/meddevice-seccheck/vex/orthanc-26.12.0.openvex.json",
   "author": "judithlavric",
   "role": "Independent security analysis (not the Orthanc project)",
-  "timestamp": "2026-12-21T15:30:00Z",
-  "version": 1,
+  "timestamp": "2026-12-21T16:00:00Z",
+  "version": 2,
   "tooling": "Manual triage; evidence from scripts/inspect_linkage.py",
   "statements": [
     {
@@ -317,6 +317,381 @@
       "status": "not_affected",
       "justification": "vulnerable_code_not_in_execute_path",
       "impact_statement": "The flaw requires a server that accepts incoming QUIC streams. Orthanc's HTTP server (CivetWeb) and DICOM TLS do not use QUIC."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-55763"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/civetweb@1.16"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "Embedded CivetWeb in the Orthanc binary carries Orthanc's backport patch for this CVE (Orthanc changeset a80c704e8594, 23 Sep 2025)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-135690"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/civetweb@1.16"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Embedded CivetWeb is built without HTTP/2 (no enable_http2 option, no HPACK decoder)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-5789"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/civetweb@1.16"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Windows service configuration issue; the image runs on Linux and does not use the CivetWeb executable."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2020-6851"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "impact_statement": "OpenJPEG 2.3.0 is bundled in the GDCM plugin (enabled by default) and decodes JPEG 2000 pixel data of received DICOM files. The flaw is in the openjp2 decoder path. Presumed affected; backported fixes in GDCM not verified.",
+      "action_statement": "Restrict DICOM C-STORE to known modalities and segment the imaging network until GDCM/OpenJPEG is updated."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2018-20847"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "impact_statement": "OpenJPEG 2.3.0 is bundled in the GDCM plugin (enabled by default) and decodes JPEG 2000 pixel data of received DICOM files. The flaw is in the openjp2 decoder path. Presumed affected; backported fixes in GDCM not verified.",
+      "action_statement": "Restrict DICOM C-STORE to known modalities and segment the imaging network until GDCM/OpenJPEG is updated."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2019-6988"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "impact_statement": "OpenJPEG 2.3.0 is bundled in the GDCM plugin (enabled by default) and decodes JPEG 2000 pixel data of received DICOM files. The flaw is in the openjp2 decoder path. Presumed affected; backported fixes in GDCM not verified.",
+      "action_statement": "Restrict DICOM C-STORE to known modalities and segment the imaging network until GDCM/OpenJPEG is updated."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2017-17480"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in OpenJPEG command-line tools or in the openjp3d/openmj2 libraries. GDCM bundles only the openjp2 library."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2017-17479"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in OpenJPEG command-line tools or in the openjp3d/openmj2 libraries. GDCM bundles only the openjp2 library."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2018-14423"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in OpenJPEG command-line tools or in the openjp3d/openmj2 libraries. GDCM bundles only the openjp2 library."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2018-16376"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in OpenJPEG command-line tools or in the openjp3d/openmj2 libraries. GDCM bundles only the openjp2 library."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2018-16375"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in OpenJPEG command-line tools or in the openjp3d/openmj2 libraries. GDCM bundles only the openjp2 library."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2018-21010"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in OpenJPEG command-line tools or in the openjp3d/openmj2 libraries. GDCM bundles only the openjp2 library."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2020-27814"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in OpenJPEG command-line tools or in the openjp3d/openmj2 libraries. GDCM bundles only the openjp2 library."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2018-7648"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in OpenJPEG command-line tools or in the openjp3d/openmj2 libraries. GDCM bundles only the openjp2 library."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2020-15389"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in OpenJPEG command-line tools or in the openjp3d/openmj2 libraries. GDCM bundles only the openjp2 library."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-3575"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in OpenJPEG command-line tools or in the openjp3d/openmj2 libraries. GDCM bundles only the openjp2 library."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2018-18088"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in OpenJPEG command-line tools or in the openjp3d/openmj2 libraries. GDCM bundles only the openjp2 library."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2018-20845"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in OpenJPEG command-line tools or in the openjp3d/openmj2 libraries. GDCM bundles only the openjp2 library."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2018-20846"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openjpeg@2.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in OpenJPEG command-line tools or in the openjp3d/openmj2 libraries. GDCM bundles only the openjp2 library."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-133168"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/dcmtk@3.7.1"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "impact_statement": "Flaw in DCMTK's JPEG encoder. Reachable only when Orthanc transcodes images to JPEG with DCMTK (authenticated REST request or ingest transcoding, not default)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-133167"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/dcmtk@3.7.1"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "impact_statement": "Flaw in DCMTK's JPEG encoder. Reachable only when Orthanc transcodes images to JPEG with DCMTK (authenticated REST request or ingest transcoding, not default)."
     }
   ]
 }

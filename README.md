@@ -10,6 +10,7 @@ Case study: [Orthanc](https://www.orthanc-server.com/) 26.12.0, an open-source D
 - A vulnerability scanner reports **565 matches** for the Orthanc container image. 96% are rated *Medium*, so severity alone says almost nothing about what to fix first.
 - A small Python tool re-ranks the findings by **exploitability × clinical impact**, the approach the FDA premarket cybersecurity guidance (2025) asks for. **17 findings** remain as P1/P2. The only scanner-*High* finding drops to the lowest priority; flaws in the web server and in image decoders, which process every incoming DICOM file, move to the top.
 - A **STRIDE threat model** shows that the most severe risks have **no CVE at all**: in the default configuration any device on the hospital network can store images, and credentials travel without TLS. Patching every scanner finding would leave these open.
+- **Manual triage with binary evidence** shows that 15 of the 17 top findings do not affect the running server, but that Orthanc's web server, TLS, DICOM toolkit and JPEG 2000 decoder are **compiled-in copies a container scan never sees**. A supplementary SBOM of these components reveals **OpenJPEG 2.3.0 (2018) with three decoder vulnerabilities reachable by any device that can send a DICOM file**.
 - All artefacts are mapped to **EU MDR Annex I, MDCG 2019-16 and the FDA guidance**, including an honest list of what is *not* covered.
 
 ## Problem
@@ -27,6 +28,7 @@ CVSS describes the technical worst case of a vulnerability in a generic IT syste
 | 5 | STRIDE threat model with data flow diagram | Mermaid | [part 1: system & DFD](docs/threat-model/README.md) · [part 2: STRIDE](docs/threat-model/stride-analysis.md) |
 | 6 | Regulatory mapping | – | [`docs/regulatory/`](docs/regulatory/README.md) |
 | 7 | Manual triage of P1/P2 findings with evidence, recorded as VEX | Python, readelf, OpenVEX | [`docs/triage/p1-triage.md`](docs/triage/p1-triage.md) · [`vex/`](vex/orthanc-26.12.0.openvex.json) |
+| 8 | Supplementary SBOM and scan of components compiled into Orthanc | strings, CycloneDX, Grype | [`docs/embedded-components.md`](docs/embedded-components.md) · 61 matches, 11 Critical |
 
 ## Key findings
 
@@ -39,7 +41,9 @@ CVSS describes the technical worst case of a vulnerability in a generic IT syste
 | 5 | Top threats are design/configuration issues: unauthenticated DICOM store from any host, credentials without TLS, no role model | Invisible to scanners; the image is not *secure by default* in the sense of MDCG 2019-16 |
 | 6 | 8 scanner-*Low* findings rank P1 because they sit in JPEG decoders | Partly a model limitation (impact per component, not per CVE); flagged for manual triage, not hidden |
 | 7 | Manual triage with binary evidence: of 17 P1/P2 items, **15 not affected, 1 affected, 1 under investigation** | Most flagged packages are installed but never loaded |
-| 8 | The web server and JPEG 2000 decoder Orthanc actually uses are **bundled copies not in the SBOM** | The real residual risk is invisible to SBOM-based scanning |
+| 8 | The web server, TLS, DICOM toolkit and JPEG 2000 decoder Orthanc actually uses are **compiled-in copies not in the SBOM** | The real residual risk is invisible to a standard container scan |
+| 9 | The bundled **OpenJPEG 2.3.0** has 3 decoder CVEs (incl. a heap overflow, EPSS 93rd percentile) reachable via unauthenticated DICOM C-STORE | The most relevant finding of the project; mitigation: restrict DICOM senders, update GDCM/OpenJPEG |
+| 10 | A scanner-reported CivetWeb overflow (CVE-2025-55763) is already **patched by Orthanc** in its embedded copy | Version-based matching over-reports; vendor patches must be checked |
 
 ## How the prioritization works
 
@@ -104,7 +108,7 @@ All analysis was performed on publicly available open-source software, read from
 
 ## Next steps
 
-- Supplement the SBOM with bundled components (CivetWeb in Orthanc, OpenJPEG in GDCM) and scan them.
+- Verify whether GDCM carries backported OpenJPEG fixes; report the finding to the Orthanc maintainers (coordinated disclosure).
 - Feed VEX results back into the prioritization tool.
 - Verify runtime reachability and configuration defaults in a local container.
 - Residual-risk scoring after mitigations; a secure deployment guide (draft IFU content).
