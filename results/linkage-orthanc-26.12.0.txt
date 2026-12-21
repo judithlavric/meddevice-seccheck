@@ -1,0 +1,57 @@
+Image: orthancteam/orthanc@sha256:50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86 (amd64)
+
+== Orthanc binaries and plugins: watched libraries they link against
+usr/local/bin/Orthanc: libjpeg.so.8
+usr/local/bin/OrthancWSIDicomToTiff: libcurl.so.4, libjpeg.so.8
+usr/local/bin/OrthancWSIDicomizer: libcurl.so.4, libjpeg.so.8
+usr/local/bin/envsubst: -
+usr/share/orthanc/plugins-available/libAdvancedStorage.so: -
+usr/share/orthanc/plugins-available/libConnectivityChecks.so: -
+usr/share/orthanc/plugins-available/libDelayedDeletion.so: -
+usr/share/orthanc/plugins-available/libHousekeeper.so: -
+usr/share/orthanc/plugins-available/libMultitenantDicom.so: libjpeg.so.8
+usr/share/orthanc/plugins-available/libOrthancAuthorization.so: libcurl.so.4
+usr/share/orthanc/plugins-available/libOrthancAwsS3Storage.so: libcurl.so.4
+usr/share/orthanc/plugins-available/libOrthancDicomWeb.so: -
+usr/share/orthanc/plugins-available/libOrthancEducation.so: -
+usr/share/orthanc/plugins-available/libOrthancExplorer2.so: libcurl.so.4
+usr/share/orthanc/plugins-available/libOrthancGdcm.so: -
+usr/share/orthanc/plugins-available/libOrthancIndexer.so: -
+usr/share/orthanc/plugins-available/libOrthancMySQLIndex.so: libcurl.so.4
+usr/share/orthanc/plugins-available/libOrthancMySQLStorage.so: libcurl.so.4
+usr/share/orthanc/plugins-available/libOrthancNeuro.so: -
+usr/share/orthanc/plugins-available/libOrthancOHIF.so: -
+usr/share/orthanc/plugins-available/libOrthancOdbcIndex.so: -
+usr/share/orthanc/plugins-available/libOrthancOdbcStorage.so: -
+usr/share/orthanc/plugins-available/libOrthancPixelsMasker.so: -
+usr/share/orthanc/plugins-available/libOrthancPostgreSQLIndex.so: -
+usr/share/orthanc/plugins-available/libOrthancPostgreSQLStorage.so: -
+usr/share/orthanc/plugins-available/libOrthancPython.so: -
+usr/share/orthanc/plugins-available/libOrthancSTL.so: -
+usr/share/orthanc/plugins-available/libOrthancTcia.so: -
+usr/share/orthanc/plugins-available/libOrthancTransfers.so: -
+usr/share/orthanc/plugins-available/libOrthancVolView.so: -
+usr/share/orthanc/plugins-available/libOrthancWSI.so: libjpeg.so.8
+usr/share/orthanc/plugins-available/libOrthancWebViewer.so: -
+usr/share/orthanc/plugins-available/libOrthancWorklists.so: -
+usr/share/orthanc/plugins-available/libOsimisWebViewer.so: -
+usr/share/orthanc/plugins-available/libServeFolders.so: -
+usr/share/orthanc/plugins-available/libStoneWebViewer.so: -
+
+== System libraries that link against a watched library
+libjpeg.so.62: -
+libjpeg.so.8: usr/lib/x86_64-linux-gnu/libopenslide.so.0.4.1, usr/lib/x86_64-linux-gnu/libtiff.so.6.1.0
+libopenjp2.so: usr/lib/x86_64-linux-gnu/libopenslide.so.0.4.1
+libcivetweb: usr/lib/x86_64-linux-gnu/libcivetweb-cpp.so.1.15.0
+libcurl.so: -
+libssl.so: usr/lib/x86_64-linux-gnu/libcpprest.so.2.10, usr/lib/x86_64-linux-gnu/libcurl.so.4.8.0, usr/lib/x86_64-linux-gnu/libldap.so.2.0.200, usr/lib/x86_64-linux-gnu/libmysqlclient.so.24.2.13, usr/lib/x86_64-linux-gnu/libpq.so.5.18
+libopenslide: -
+
+== Embedded CivetWeb in the Orthanc binary
+source path: /build/civetweb-1.16/src/civetweb.c
+HTTP/2 option 'enable_http2' present: False
+HPACK decoder present ('hpack'): False
+
+== GDCM plugin
+links libopenjp2: False
+contains bundled OpenJPEG code: True

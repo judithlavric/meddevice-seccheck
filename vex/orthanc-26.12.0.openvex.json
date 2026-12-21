@@ -1,0 +1,322 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/judithlavric/meddevice-seccheck/vex/orthanc-26.12.0.openvex.json",
+  "author": "judithlavric",
+  "role": "Independent security analysis (not the Orthanc project)",
+  "timestamp": "2026-12-21T15:30:00Z",
+  "version": 1,
+  "tooling": "Manual triage; evidence from scripts/inspect_linkage.py",
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2018-11212"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libjpeg62@1%3A6b2-4build1?arch=amd64&distro=ubuntu-26.04&upstream=libjpeg6b"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "No Orthanc binary or plugin, and no library in the image, links against libjpeg.so.62 (results/linkage-orthanc-26.12.0.txt). Orthanc uses libjpeg.so.8 (libjpeg-turbo)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2018-11213"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libjpeg62@1%3A6b2-4build1?arch=amd64&distro=ubuntu-26.04&upstream=libjpeg6b"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "No Orthanc binary or plugin, and no library in the image, links against libjpeg.so.62 (results/linkage-orthanc-26.12.0.txt). Orthanc uses libjpeg.so.8 (libjpeg-turbo). The flaw is in rdppm.c, an input reader of the cjpeg command-line tool."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2018-11214"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libjpeg62@1%3A6b2-4build1?arch=amd64&distro=ubuntu-26.04&upstream=libjpeg6b"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "No Orthanc binary or plugin, and no library in the image, links against libjpeg.so.62 (results/linkage-orthanc-26.12.0.txt). Orthanc uses libjpeg.so.8 (libjpeg-turbo). The flaw is in rdppm.c, an input reader of the cjpeg command-line tool."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2018-11813"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libjpeg62@1%3A6b2-4build1?arch=amd64&distro=ubuntu-26.04&upstream=libjpeg6b"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "No Orthanc binary or plugin, and no library in the image, links against libjpeg.so.62 (results/linkage-orthanc-26.12.0.txt). Orthanc uses libjpeg.so.8 (libjpeg-turbo). The flaw is in rdtarga.c, an input reader of the cjpeg command-line tool."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2020-14152"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libjpeg62@1%3A6b2-4build1?arch=amd64&distro=ubuntu-26.04&upstream=libjpeg6b"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "No Orthanc binary or plugin, and no library in the image, links against libjpeg.so.62 (results/linkage-orthanc-26.12.0.txt). Orthanc uses libjpeg.so.8 (libjpeg-turbo). The flaw concerns the djpeg command-line tool."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2018-10126"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libjpeg62@1%3A6b2-4build1?arch=amd64&distro=ubuntu-26.04&upstream=libjpeg6b"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "No Orthanc binary or plugin, and no library in the image, links against libjpeg.so.62 (results/linkage-orthanc-26.12.0.txt). Orthanc uses libjpeg.so.8 (libjpeg-turbo)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2018-10126"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libjpeg-turbo8@2.1.5-4ubuntu4?arch=amd64&distro=ubuntu-26.04&upstream=libjpeg-turbo"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "impact_statement": "Orthanc links libjpeg-turbo. The CVE names jpeg_fdct_16x16 in IJG libjpeg (forward DCT, used when compressing). Whether libjpeg-turbo 2.1.5 contains this code path, and whether Orthanc reaches it when encoding JPEG previews, has not been confirmed."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2019-6988"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libopenjp2-7@2.5.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04&upstream=openjpeg2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The system libopenjp2 is linked only by libopenslide, which no Orthanc binary or plugin links against. JPEG 2000 decoding in the server is done by the GDCM plugin, which contains its own bundled OpenJPEG copy (see docs/triage/p1-triage.md, open item)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-39328"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libopenjp2-7@2.5.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04&upstream=openjpeg2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The system libopenjp2 is linked only by libopenslide, which no Orthanc binary or plugin links against. JPEG 2000 decoding in the server is done by the GDCM plugin, which contains its own bundled OpenJPEG copy (see docs/triage/p1-triage.md, open item)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-39329"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libopenjp2-7@2.5.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04&upstream=openjpeg2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The system libopenjp2 is linked only by libopenslide, which no Orthanc binary or plugin links against. JPEG 2000 decoding in the server is done by the GDCM plugin, which contains its own bundled OpenJPEG copy (see docs/triage/p1-triage.md, open item)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-147812"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libopenjp2-7@2.5.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04&upstream=openjpeg2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The flaw is in the OpenJPIP streaming server (sock_manager.c), which Orthanc does not run. The system libopenjp2 is linked only by libopenslide, which no Orthanc binary or plugin links against. JPEG 2000 decoding in the server is done by the GDCM plugin, which contains its own bundled OpenJPEG copy (see docs/triage/p1-triage.md, open item)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-135690"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libcivetweb1@1.16%2Bdfsg-3ubuntu0.1?arch=amd64&distro=ubuntu-26.04&upstream=civetweb"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Orthanc does not use the libcivetweb1 package (only libcivetweb-cpp links it, and nothing links libcivetweb-cpp). Orthanc embeds its own CivetWeb 1.16 build, which contains no HTTP/2 code (no 'enable_http2' option, no HPACK decoder). Both CVEs require a build with USE_HTTP2 and enable_http2."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-124040"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libcivetweb1@1.16%2Bdfsg-3ubuntu0.1?arch=amd64&distro=ubuntu-26.04&upstream=civetweb"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "Orthanc does not use the libcivetweb1 package (only libcivetweb-cpp links it, and nothing links libcivetweb-cpp). Orthanc embeds its own CivetWeb 1.16 build, which contains no HTTP/2 code (no 'enable_http2' option, no HPACK decoder). Both CVEs require a build with USE_HTTP2 and enable_http2."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-5789"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libcivetweb1@1.16%2Bdfsg-3ubuntu0.1?arch=amd64&distro=ubuntu-26.04&upstream=civetweb"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw concerns the Windows service configuration of the CivetWeb executable (unquoted path). The image runs on Linux and does not use the CivetWeb executable."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-124333"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libcurl4t64@8.18.0-1ubuntu2.8?arch=amd64&distro=ubuntu-26.04&upstream=curl"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "impact_statement": "libcurl is linked by the Orthanc Explorer 2 plugin, which is enabled by default. The scan data contains no description or CVSS for this CVE, so the impact could not be narrowed down.",
+      "action_statement": "Update libcurl4t64 to 8.18.0-1ubuntu2.9 or later (rebuild the image or move to an Orthanc image that includes it). Until then, restrict outbound connections from the container (threat model M04)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-111482"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libcurl4t64@8.18.0-1ubuntu2.8?arch=amd64&distro=ubuntu-26.04&upstream=curl"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The flaw affects host-key selection for SSH-based transfers (SCP/SFTP via libssh2). Orthanc and its plugins use libcurl only for HTTP(S)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-84785"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/orthanc@sha256%3A50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86?repository_url=index.docker.io/orthancteam/orthanc&tag=26.12.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/ubuntu/libssl3t64@3.5.5-1ubuntu3.8?arch=amd64&distro=ubuntu-26.04&upstream=openssl"
+            },
+            {
+              "@id": "pkg:deb/ubuntu/openssl-provider-legacy@3.5.5-1ubuntu3.8?arch=amd64&distro=ubuntu-26.04&upstream=openssl"
+            },
+            {
+              "@id": "pkg:deb/ubuntu/openssl@3.5.5-1ubuntu3.8?arch=amd64&distro=ubuntu-26.04"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The flaw requires a server that accepts incoming QUIC streams. Orthanc's HTTP server (CivetWeb) and DICOM TLS do not use QUIC."
+    }
+  ]
+}
