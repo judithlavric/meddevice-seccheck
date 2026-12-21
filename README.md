@@ -19,7 +19,7 @@ A medium-severity flaw that allows silent modification of diagnostic images can 
 | 2 | Generate a Software Bill of Materials (SBOM) | Syft | [`docs/sbom.md`](docs/sbom.md), `sbom/` |
 | 3 | Scan the SBOM for known vulnerabilities | Grype | [`docs/vulnerability-scan.md`](docs/vulnerability-scan.md), `scans/` |
 | 4 | Re-prioritize findings by patient risk instead of CVSS alone | Python (`src/meddevice_seccheck`) | [`docs/prioritization-method.md`](docs/prioritization-method.md), [`docs/prioritization-results.md`](docs/prioritization-results.md) |
-| 5 | Threat model (STRIDE) with data flow diagram | – | `docs/threat-model/` |
+| 5 | Threat model (STRIDE) with data flow diagram | Mermaid | [`docs/threat-model/`](docs/threat-model/README.md) |
 | 6 | Regulatory mapping: EU MDR Annex I, MDCG 2019-16, FDA premarket cybersecurity guidance | – | `docs/regulatory/` |
 
 ## Results
