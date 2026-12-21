@@ -16,7 +16,7 @@ A medium-severity flaw that allows silent modification of diagnostic images can 
 | Step | What | Tooling | Output |
 |---|---|---|---|
 | 1 | Define scope, intended use and assumptions | – | [`docs/scope-and-assumptions.md`](docs/scope-and-assumptions.md) |
-| 2 | Generate a Software Bill of Materials (SBOM) | Syft | `sbom/` |
+| 2 | Generate a Software Bill of Materials (SBOM) | Syft | [`docs/sbom.md`](docs/sbom.md), `sbom/` |
 | 3 | Scan the SBOM for known vulnerabilities | Grype, OSV | `scans/` |
 | 4 | Re-prioritize findings by patient risk instead of CVSS alone | Python (`src/meddevice_seccheck`) | *TBD* |
 | 5 | Threat model (STRIDE) with data flow diagram | – | `docs/threat-model/` |

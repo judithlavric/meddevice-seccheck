@@ -3,7 +3,7 @@
 ## Target software
 
 - **Product:** Orthanc DICOM server, official Docker image `orthancteam/orthanc`
-- **Version analysed:** *TBD (pinned by image digest in step 2)*
+- **Version analysed:** `orthancteam/orthanc:26.12.0`, digest `sha256:50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86` (linux/amd64)
 
 ## Assumed intended use
 
