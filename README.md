@@ -29,6 +29,7 @@ A medium-severity flaw that allows silent modification of diagnostic images can 
 - 565 scanner matches = 200 distinct findings after merging binary packages of the same source package.
 - Patient-risk prioritization reduces them to **13 P1 and 4 P2** findings (about 9%).
 - The only scanner-High finding (user account tools, no login in the container) drops to the lowest priority; findings in the web server and in image decoders move to the top.
+- The [STRIDE threat model](docs/threat-model/stride-analysis.md) identifies 18 threats, 8 rated P1. The most severe ones (any device on the network can store images, credentials sent without TLS) are **configuration and design issues without any CVE**, invisible to a vulnerability scanner.
 
 ## Regulatory context
 

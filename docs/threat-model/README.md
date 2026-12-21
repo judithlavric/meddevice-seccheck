@@ -1,6 +1,6 @@
 # Threat Model (STRIDE): Orthanc as a hospital mini-PACS
 
-Status: **Part 1 of 2** — system description and data flow diagram. The STRIDE analysis per element follows in part 2.
+Status: **Part 1 of 2** — system description and data flow diagram. Part 2: [STRIDE analysis and mitigations](stride-analysis.md).
 
 ## 1. Why a threat model
 
