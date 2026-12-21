@@ -20,7 +20,7 @@ A medium-severity flaw that allows silent modification of diagnostic images can 
 | 3 | Scan the SBOM for known vulnerabilities | Grype | [`docs/vulnerability-scan.md`](docs/vulnerability-scan.md), `scans/` |
 | 4 | Re-prioritize findings by patient risk instead of CVSS alone | Python (`src/meddevice_seccheck`) | [`docs/prioritization-method.md`](docs/prioritization-method.md), [`docs/prioritization-results.md`](docs/prioritization-results.md) |
 | 5 | Threat model (STRIDE) with data flow diagram | Mermaid | [`docs/threat-model/`](docs/threat-model/README.md) |
-| 6 | Regulatory mapping: EU MDR Annex I, MDCG 2019-16, FDA premarket cybersecurity guidance | – | `docs/regulatory/` |
+| 6 | Regulatory mapping: EU MDR Annex I, MDCG 2019-16, FDA premarket cybersecurity guidance | – | [`docs/regulatory/`](docs/regulatory/README.md) |
 
 ## Results
 
@@ -33,7 +33,9 @@ A medium-severity flaw that allows silent modification of diagnostic images can 
 
 ## Regulatory context
 
-*TBD* – see `docs/regulatory/`.
+Each artefact is mapped to specific sections of EU MDR Annex I, MDCG 2019-16 Rev. 1 and the FDA premarket cybersecurity guidance (June 2025), with an explicit status of covered, partial or gap: [`docs/regulatory/`](docs/regulatory/README.md).
+
+Main gaps: no residual-risk scoring after mitigations, no user-facing security requirements (IFU), no penetration testing.
 
 ## Repository structure
 
