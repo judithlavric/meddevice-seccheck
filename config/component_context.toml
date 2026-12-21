@@ -1,0 +1,309 @@
+# Component context for Orthanc 26.12.0 (orthancteam/orthanc image)
+#
+# Every entry describes one *source* package and answers two questions:
+#
+#   exposure         How can an attacker reach this component?
+#                      "network"          listens on or talks over the network
+#                      "untrusted_input"  parses data that arrives from outside
+#                                         (e.g. images inside uploaded DICOM files)
+#                      "local"            loaded at runtime, but only reachable
+#                                         after an attacker already has a foothold
+#                      "not_loaded"       present in the image, not used to run
+#                                         the server (build tools, package managers)
+#
+#   clinical_impact  Worst credible consequence for the patient if the component
+#                    is compromised, on a 1-5 scale:
+#                      5  wrong or manipulated diagnostic data (misdiagnosis)
+#                      4  loss of availability of images (delayed treatment)
+#                         or broad compromise of the server
+#                      3  exposure of patient data (privacy harm), no direct
+#                         physical harm
+#                      2  limited effect on the medical function
+#                      1  no credible effect on the medical function
+#
+#   affected_property  Main security property at stake: integrity,
+#                      availability or confidentiality.
+#
+# These values are EXPERT ASSUMPTIONS made for this case study, not measured
+# facts. Each one carries a rationale so it can be reviewed and challenged.
+# Packages not listed here fall back to [default].
+
+[default]
+exposure = "local"
+clinical_impact = 3
+affected_property = "integrity"
+rationale = "Unclassified component. Conservative middle value until reviewed."
+
+# --- Network-facing ---------------------------------------------------------
+
+[components.civetweb]
+exposure = "network"
+clinical_impact = 5
+affected_property = "integrity"
+rationale = "Embedded HTTP server behind Orthanc's REST API and web UI (port 8042). The REST API can upload, modify and delete studies, so a compromise can alter diagnostic images."
+
+[components.openssl]
+exposure = "network"
+clinical_impact = 4
+affected_property = "confidentiality"
+rationale = "TLS for HTTPS and DICOM TLS. A flaw can expose or alter images in transit and is directly reachable from the network."
+
+[components.gnutls28]
+exposure = "network"
+clinical_impact = 3
+affected_property = "confidentiality"
+rationale = "Alternative TLS library pulled in by other libraries; not Orthanc's primary TLS stack. Assumed to be on fewer network paths than OpenSSL."
+
+[components.curl]
+exposure = "network"
+clinical_impact = 4
+affected_property = "integrity"
+rationale = "Outbound HTTP client used for transfers to peers (e.g. DICOMweb and transfer plugins). Responses from a malicious peer reach the server."
+
+[components.krb5]
+exposure = "network"
+clinical_impact = 3
+affected_property = "confidentiality"
+rationale = "Kerberos/GSSAPI, loaded through curl and database clients for authentication. Not used in the default configuration."
+
+[components.rtmpdump]
+exposure = "local"
+clinical_impact = 1
+affected_property = "availability"
+rationale = "RTMP streaming support linked into curl. Orthanc does not use RTMP URLs."
+
+# --- Parses untrusted image data -------------------------------------------
+
+[components.openjpeg2]
+exposure = "untrusted_input"
+clinical_impact = 5
+affected_property = "integrity"
+rationale = "JPEG 2000 decoder. JPEG 2000 is a standard DICOM transfer syntax, so pixel data from any sender is decoded here. A decoding flaw can corrupt the displayed image or crash the server."
+
+[components.libjpeg6b]
+exposure = "untrusted_input"
+clinical_impact = 5
+affected_property = "integrity"
+rationale = "JPEG decoder used for JPEG-compressed DICOM pixel data and previews. Same reasoning as openjpeg2."
+
+[components.libjpeg-turbo]
+exposure = "untrusted_input"
+clinical_impact = 5
+affected_property = "integrity"
+rationale = "JPEG decoder (see libjpeg6b)."
+
+[components.jpeg-xl]
+exposure = "untrusted_input"
+clinical_impact = 4
+affected_property = "availability"
+rationale = "JPEG XL decoder. Less common in DICOM; main risk is a crash while decoding."
+
+[components.libheif]
+exposure = "untrusted_input"
+clinical_impact = 3
+affected_property = "availability"
+rationale = "HEIF image decoder, used by image-handling libraries, not for DICOM pixel data."
+
+[components.openslide]
+exposure = "untrusted_input"
+clinical_impact = 4
+affected_property = "integrity"
+rationale = "Whole-slide imaging (digital pathology) reader used by the WSI plugin. Slides are diagnostic images."
+
+[components.vtk9]
+exposure = "untrusted_input"
+clinical_impact = 3
+affected_property = "integrity"
+rationale = "3D visualisation toolkit used by the STL plugin to build 3D models from DICOM series. Supporting function, not primary diagnosis."
+
+[components.cairo]
+exposure = "untrusted_input"
+clinical_impact = 2
+affected_property = "availability"
+rationale = "2D graphics library used for rendering. Indirect role."
+
+[components.pixman]
+exposure = "untrusted_input"
+clinical_impact = 2
+affected_property = "availability"
+rationale = "Low-level pixel manipulation used by cairo."
+
+[components.libxml2]
+exposure = "untrusted_input"
+clinical_impact = 3
+affected_property = "availability"
+rationale = "XML parser used by dependencies (e.g. DICOMweb XML handling in plugins)."
+
+[components.expat]
+exposure = "untrusted_input"
+clinical_impact = 3
+affected_property = "availability"
+rationale = "XML parser used by dependencies."
+
+# --- Data storage -------------------------------------------------------------
+
+[components.sqlite3]
+exposure = "local"
+clinical_impact = 5
+affected_property = "integrity"
+rationale = "Default index database of Orthanc: links patients, studies and image files. Corruption can attach images to the wrong patient."
+
+[components."mysql-8.4"]
+exposure = "local"
+clinical_impact = 3
+affected_property = "confidentiality"
+rationale = "MySQL client library for the optional MySQL index plugin. Not used in the default configuration."
+
+# --- Core runtime libraries ----------------------------------------------------
+
+[components.glibc]
+exposure = "local"
+clinical_impact = 4
+affected_property = "integrity"
+rationale = "C standard library used by every process. A compromise affects the whole server."
+
+[components."boost1.90"]
+exposure = "local"
+clinical_impact = 4
+affected_property = "integrity"
+rationale = "Orthanc's core depends heavily on Boost (filesystem, threads, regex)."
+
+[components.protobuf]
+exposure = "local"
+clinical_impact = 2
+affected_property = "availability"
+rationale = "Serialisation library used by dependencies."
+
+[components.icu]
+exposure = "local"
+clinical_impact = 2
+affected_property = "integrity"
+rationale = "Unicode handling, e.g. for character sets of patient names."
+
+[components."glib2.0"]
+exposure = "local"
+clinical_impact = 2
+affected_property = "availability"
+rationale = "General-purpose library pulled in by graphics dependencies."
+
+[components.libzstd]
+exposure = "local"
+clinical_impact = 2
+affected_property = "availability"
+rationale = "Compression library used by dependencies."
+
+[components."python3.14"]
+exposure = "local"
+clinical_impact = 3
+affected_property = "integrity"
+rationale = "Python runtime for the Python plugin. Only active if Python scripts are configured; not in the default setup."
+
+[components."libcrypto++"]
+exposure = "local"
+clinical_impact = 2
+affected_property = "confidentiality"
+rationale = "Crypto++ library pulled in by a dependency, not Orthanc's TLS stack."
+
+[components.p11-kit]
+exposure = "local"
+clinical_impact = 2
+affected_property = "confidentiality"
+rationale = "Certificate store access for TLS libraries."
+
+[components.systemd]
+exposure = "local"
+clinical_impact = 1
+affected_property = "availability"
+rationale = "Only client libraries (libsystemd, libudev); no init system runs in the container."
+
+# --- Not needed to run the server ------------------------------------------------
+
+[components.gcc-15]
+exposure = "not_loaded"
+clinical_impact = 1
+affected_property = "integrity"
+rationale = "Compiler toolchain packages. Compiler vulnerabilities affect code generation at build time, not the running server."
+
+[components.gcc-16]
+exposure = "local"
+clinical_impact = 1
+affected_property = "integrity"
+rationale = "Source of runtime libraries (libgcc, libstdc++) but the CVEs concern the compiler itself, which is not run."
+
+[components.python-pip]
+exposure = "not_loaded"
+clinical_impact = 1
+affected_property = "integrity"
+rationale = "Python package installer. Not used while the server runs."
+
+[components.pip]
+exposure = "not_loaded"
+clinical_impact = 1
+affected_property = "integrity"
+rationale = "Python package installer (pip metadata). Not used while the server runs."
+
+[components.shadow]
+exposure = "local"
+clinical_impact = 2
+affected_property = "integrity"
+rationale = "User account tools (passwd). The container has no interactive login, so exploitation needs prior access."
+
+[components.perl]
+exposure = "local"
+clinical_impact = 2
+affected_property = "integrity"
+rationale = "Perl interpreter of the base image. Not used by Orthanc."
+
+[components.util-linux]
+exposure = "local"
+clinical_impact = 1
+affected_property = "integrity"
+rationale = "System utilities of the base image."
+
+[components.coreutils-from]
+exposure = "local"
+clinical_impact = 1
+affected_property = "integrity"
+rationale = "Shell utilities of the base image."
+
+[components.rust-coreutils]
+exposure = "local"
+clinical_impact = 1
+affected_property = "integrity"
+rationale = "Shell utilities of the base image."
+
+[components.tar]
+exposure = "local"
+clinical_impact = 1
+affected_property = "integrity"
+rationale = "Archive tool of the base image."
+
+[components.dash]
+exposure = "local"
+clinical_impact = 1
+affected_property = "integrity"
+rationale = "Shell of the base image."
+
+[components.acl]
+exposure = "local"
+clinical_impact = 1
+affected_property = "integrity"
+rationale = "File permission library of the base image."
+
+[components.dpkg]
+exposure = "not_loaded"
+clinical_impact = 1
+affected_property = "integrity"
+rationale = "Package manager. Not used while the server runs."
+
+[components.gnupg2]
+exposure = "not_loaded"
+clinical_impact = 1
+affected_property = "integrity"
+rationale = "Signature verification for package installation (gpgv). Not used while the server runs."
+
+[components.bubblewrap]
+exposure = "not_loaded"
+clinical_impact = 1
+affected_property = "integrity"
+rationale = "Sandboxing tool of the base image. Not used by Orthanc."

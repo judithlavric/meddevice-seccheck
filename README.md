@@ -18,13 +18,17 @@ A medium-severity flaw that allows silent modification of diagnostic images can 
 | 1 | Define scope, intended use and assumptions | – | [`docs/scope-and-assumptions.md`](docs/scope-and-assumptions.md) |
 | 2 | Generate a Software Bill of Materials (SBOM) | Syft | [`docs/sbom.md`](docs/sbom.md), `sbom/` |
 | 3 | Scan the SBOM for known vulnerabilities | Grype | [`docs/vulnerability-scan.md`](docs/vulnerability-scan.md), `scans/` |
-| 4 | Re-prioritize findings by patient risk instead of CVSS alone | Python (`src/meddevice_seccheck`) | *TBD* |
+| 4 | Re-prioritize findings by patient risk instead of CVSS alone | Python (`src/meddevice_seccheck`) | [`docs/prioritization-method.md`](docs/prioritization-method.md), [`docs/prioritization-results.md`](docs/prioritization-results.md) |
 | 5 | Threat model (STRIDE) with data flow diagram | – | `docs/threat-model/` |
 | 6 | Regulatory mapping: EU MDR Annex I, MDCG 2019-16, FDA premarket cybersecurity guidance | – | `docs/regulatory/` |
 
 ## Results
 
-*TBD*
+*Preliminary, see [`docs/prioritization-results.md`](docs/prioritization-results.md).*
+
+- 565 scanner matches = 200 distinct findings after merging binary packages of the same source package.
+- Patient-risk prioritization reduces them to **13 P1 and 4 P2** findings (about 9%).
+- The only scanner-High finding (user account tools, no login in the container) drops to the lowest priority; findings in the web server and in image decoders move to the top.
 
 ## Regulatory context
 
@@ -40,6 +44,8 @@ A medium-severity flaw that allows silent modification of diagnostic images can 
 │   └── regulatory/                # MDR / MDCG / FDA mapping
 ├── sbom/                          # generated SBOMs (CycloneDX / SPDX)
 ├── scans/                         # raw vulnerability scan results
+├── config/                        # component context (expert assumptions)
+├── results/                       # prioritized findings
 ├── scripts/                       # reproducible SBOM and scan commands
 ├── src/meddevice_seccheck/        # patient-risk prioritization tool
 └── tests/

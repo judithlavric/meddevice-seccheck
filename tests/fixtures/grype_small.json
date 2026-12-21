@@ -1,0 +1,33 @@
+{
+  "matches": [
+    {
+      "vulnerability": {"id": "CVE-0000-0001", "severity": "Medium",
+        "epss": [{"cve": "CVE-0000-0001", "epss": 0.03, "percentile": 0.96}],
+        "fix": {"state": "not-fixed", "versions": []}},
+      "relatedVulnerabilities": [{"id": "CVE-0000-0001",
+        "cvss": [{"version": "3.1", "metrics": {"baseScore": 5.3}}]}],
+      "artifact": {"name": "libcivetweb1", "version": "1.16", "upstreams": [{"name": "civetweb"}]}
+    },
+    {
+      "vulnerability": {"id": "CVE-0000-0002", "severity": "High",
+        "epss": [{"cve": "CVE-0000-0002", "epss": 0.001, "percentile": 0.20}],
+        "fix": {"state": "fixed", "versions": ["2.0"]}},
+      "artifact": {"name": "python3-pip", "version": "1.0", "upstreams": [{"name": "python-pip"}]}
+    },
+    {
+      "vulnerability": {"id": "CVE-0000-0003", "severity": "Medium",
+        "fix": {"state": "not-fixed", "versions": []}},
+      "artifact": {"name": "libpython3.14", "version": "3.14", "upstreams": [{"name": "python3.14"}]}
+    },
+    {
+      "vulnerability": {"id": "CVE-0000-0003", "severity": "Medium",
+        "fix": {"state": "not-fixed", "versions": []}},
+      "artifact": {"name": "python3.14-minimal", "version": "3.14", "upstreams": [{"name": "python3.14"}]}
+    },
+    {
+      "vulnerability": {"id": "CVE-0000-0004", "severity": "Low", "knownExploited": [{"cve": "CVE-0000-0004"}],
+        "fix": {"state": "wont-fix", "versions": []}},
+      "artifact": {"name": "unknownlib", "version": "0.1"}
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[default]
+exposure = "local"
+clinical_impact = 3
+affected_property = "integrity"
+rationale = "default"
+
+[components.civetweb]
+exposure = "network"
+clinical_impact = 5
+affected_property = "integrity"
+rationale = "web server"
+
+[components.python-pip]
+exposure = "not_loaded"
+clinical_impact = 1
+affected_property = "integrity"
+rationale = "installer"
+
+[components."python3.14"]
+exposure = "local"
+clinical_impact = 3
+affected_property = "integrity"
+rationale = "runtime"
