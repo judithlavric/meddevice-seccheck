@@ -9,7 +9,7 @@
 #   (extract the image e.g. with scripts/inspect_linkage.py or `docker export`)
 # Requirements: strings (binutils)
 
-set -euo pipefail
+set -eu  # no pipefail: grep -m1 closes the pipe early (SIGPIPE in strings)
 ROOT="${1:?path to extracted image root}"
 BIN="${ROOT}/usr/local/bin/Orthanc"
 GDCM="${ROOT}/usr/share/orthanc/plugins-available/libOrthancGdcm.so"
